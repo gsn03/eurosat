@@ -1,0 +1,13 @@
+run_id,model,seed,supervision,regime,epochs,patience,batch_size,accumulation,precision,stage,weight_decay,spatial_augmentation,spatial_probability,spatial_scales,spatial_schedule
+familias-20261226-resnet18-shuffle8-linear-up-s42,resnet18,42,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-hrm64-shuffle8-linear-up-s42,resnet18-hrm64,42,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-shuffle8-linear-down-s42,resnet18,42,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
+familias-20261226-resnet18-hrm64-shuffle8-linear-down-s42,resnet18-hrm64,42,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
+familias-20261226-resnet18-shuffle8-linear-up-s43,resnet18,43,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-hrm64-shuffle8-linear-up-s43,resnet18-hrm64,43,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-shuffle8-linear-down-s43,resnet18,43,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
+familias-20261226-resnet18-hrm64-shuffle8-linear-down-s43,resnet18-hrm64,43,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
+familias-20261226-resnet18-shuffle8-linear-up-s46,resnet18,46,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-hrm64-shuffle8-linear-up-s46,resnet18-hrm64,46,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-up
+familias-20261226-resnet18-shuffle8-linear-down-s46,resnet18,46,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
+familias-20261226-resnet18-hrm64-shuffle8-linear-down-s46,resnet18-hrm64,46,fine,G0,50,15,32,1,fp32,official,0.0001,shuffle,0.5,8,linear-down
