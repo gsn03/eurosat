@@ -1,0 +1,17 @@
+run_id,model,seed,supervision,regime,epochs,patience,batch_size,accumulation,precision,stage
+familias-20261221-resnet18-s43,resnet18,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-attention-s43,resnet18-attention,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm64-s43,resnet18-hrm64,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm64-no-resistance-s43,resnet18-hrm64-no-resistance,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-identity-s43,metaformer-identity,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-attention-s43,metaformer-attention,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-hrm64-s43,metaformer-hrm64,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-hrm64-no-resistance-s43,metaformer-hrm64-no-resistance,43,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-s46,resnet18,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-attention-s46,resnet18-attention,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm64-s46,resnet18-hrm64,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm64-no-resistance-s46,resnet18-hrm64-no-resistance,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-identity-s46,metaformer-identity,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-attention-s46,metaformer-attention,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-hrm64-s46,metaformer-hrm64,46,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-hrm64-no-resistance-s46,metaformer-hrm64-no-resistance,46,fine,G0,50,15,32,1,fp32,official

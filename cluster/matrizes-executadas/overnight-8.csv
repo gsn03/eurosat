@@ -1,0 +1,9 @@
+run_id,model,seed,supervision,regime,epochs,patience,batch_size,precision,stage
+overnight-20261218-resnet18-s42,resnet18,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-resnet18-attention-s42,resnet18-attention,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-resnet18-hrm64-s42,resnet18-hrm64,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-convnext-tiny-s42,convnext-tiny,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-vit-tiny-s42,vit-tiny,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-metaformer-hrm64-s42,metaformer-hrm64,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-efficientnet-b0-s42,efficientnet-b0,42,fine,G0,50,15,32,fp32,official
+overnight-20261218-hybrid-h1-s42,hybrid-h1,42,fine,G0,50,15,32,fp32,official

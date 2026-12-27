@@ -1,0 +1,11 @@
+*.zip
+*.partial
+*.npy
+*.npz
+*.pt
+__pycache__/
+cache/
+rgbdata/
+runs/
+logs/
+.venv/

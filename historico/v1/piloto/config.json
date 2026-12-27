@@ -1,0 +1,25 @@
+{
+  "cfg": {
+    "id": "resnet_fine_s42",
+    "round": "1",
+    "model": "resnet",
+    "lambda": "0",
+    "seed": "42"
+  },
+  "digest": "6c67e2b7a44c2b3f8ea71cb5b608abe11c940eb19c2396268c68ef9708ea3885",
+  "kind": "rgb",
+  "args": {
+    "data": "rgbdata",
+    "job": "resnet_fine_s42",
+    "pilot": true,
+    "out": "runs",
+    "action": "train",
+    "batch": 64,
+    "epochs": 3,
+    "reps": 2
+  },
+  "ntrain": 1000,
+  "nval": 200,
+  "torch": "2.9.1+cu126",
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

@@ -1,0 +1,6 @@
+run_id,model,seed,supervision,regime,auxiliary_weight,epochs,patience,batch_size,accumulation,lr,weight_decay,clean_samples,precision,stage
+benchmark-resnet18-s42,resnet18,42,fine,G0,0.3,3,15,32,1,0.001,0.0001,1024,fp32,benchmark
+benchmark-resnet18-hrm64-s42,resnet18-hrm64,42,fine,G0,0.3,3,15,32,1,0.001,0.0001,1024,fp32,benchmark
+benchmark-convnext-tiny-s42,convnext-tiny,42,fine,G0,0.3,3,15,32,1,0.001,0.0001,1024,fp32,benchmark
+benchmark-vit-tiny-s42,vit-tiny,42,fine,G0,0.3,3,15,32,1,0.001,0.0001,1024,fp32,benchmark
+benchmark-metaformer-hrm64-s42,metaformer-hrm64,42,fine,G0,0.3,3,15,32,1,0.001,0.0001,1024,fp32,benchmark

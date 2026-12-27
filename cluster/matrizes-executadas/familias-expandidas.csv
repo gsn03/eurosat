@@ -1,0 +1,9 @@
+run_id,model,seed,supervision,regime,epochs,patience,batch_size,accumulation,precision,stage
+familias-20261218-alexnet-s42,alexnet,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-vgg16-s42,vgg16,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-resnet50-s42,resnet50,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-densenet121-s42,densenet121,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-efficientnetv2-s-s42,efficientnetv2-s,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-inception-v3-s42,inception-v3,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-swin-tiny-s42,swin-tiny,42,fine,G0,50,15,32,1,fp32,official
+familias-20261218-maxvit-tiny-s42,maxvit-tiny,42,fine,G0,50,15,16,2,fp32,official

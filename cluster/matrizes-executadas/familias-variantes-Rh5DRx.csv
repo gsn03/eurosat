@@ -1,0 +1,14 @@
+run_id,model,seed,supervision,regime,epochs,patience,batch_size,accumulation,precision,stage
+familias-20261221-metaformer-identity-s42,metaformer-identity,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-pool-s42,metaformer-pool,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-conv-s42,metaformer-conv,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-attention-s42,metaformer-attention,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-metaformer-hrm64-no-resistance-s42,metaformer-hrm64-no-resistance,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm32-s42,resnet18-hrm32,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-resnet18-hrm64-no-resistance-s42,resnet18-hrm64-no-resistance,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h0-s42,hybrid-h0,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h2-s42,hybrid-h2,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h3-s42,hybrid-h3,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h6-s42,hybrid-h6,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h7-s42,hybrid-h7,42,fine,G0,50,15,32,1,fp32,official
+familias-20261221-hybrid-h8-s42,hybrid-h8,42,fine,G0,50,15,32,1,fp32,official

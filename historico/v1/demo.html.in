@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EuroSAT • Laboratório espacial</title>
+<style>
+body{margin:0;background:#f5f3ec;color:#142f30;font:16px/1.5 system-ui}main{max-width:1030px;padding:5vw;margin:auto}small{color:#276660;font-weight:750;letter-spacing:.13em}h1{font:clamp(30px,4vw,52px)/1.1 Georgia;margin:16px 0}p{max-width:770px}section,.controls{display:flex;gap:16px;flex-wrap:wrap;margin:26px 0}article{flex:1;min-width:195px}canvas{width:100%;image-rendering:pixelated;display:block;margin:10px 0}button,select{background:white;color:inherit;border:1px solid #aac3bb;padding:10px 13px;border-radius:6px;font:inherit;cursor:pointer}button.on{background:#155951;color:white}label{display:block;font-weight:600;margin-bottom:7px}footer{padding-top:20px;border-top:1px solid #abb8b6;font-size:14px}b{font-size:18px}a{color:#155951}
+</style><main><small>EUROSAT RGB &nbsp; / &nbsp; VALIDAÇÃO • 64 × 64</small><h1>Quanto da cena sobrevive ao embaralhamento?</h1>
+<p>Observe uma estrada ou um rio. Reduza o tamanho dos blocos e veja quando fica difícil acompanhar o traçado. As três imagens usam os mesmos pixels RGB.</p>
+<div class="controls"><div><label for="scene">Cena</label><select id="scene"></select></div><div><label>Tamanho do bloco em pixels</label><div id="buttons"></div></div></div>
+<section><article><b>Original</b><canvas width="64" height="64"></canvas>Imagem de referência.</article><article><b>Embaralhamento</b><canvas width="64" height="64"></canvas><span id="desc"></span></article><article><b>Deslocamento cíclico</b><canvas width="64" height="64"></canvas>A cena desliza e reaparece no lado oposto. A vizinhança interna se mantém.</article></section>
+<footer><span id="sample"></span> • Primeira permutação do piloto. A classe indicada é a anotação da imagem original. As cenas transformadas servem para medir sensibilidade.<p>Fonte • Helber et al., <a href="https://github.com/phelber/EuroSAT">EuroSAT</a>, imagens Sentinel-2 do programa Copernicus, via <a href="https://www.kaggle.com/datasets/apollo2506/eurosat-dataset">Kaggle</a>.</p></footer></main>
+<script>
+const data=DATA_HERE,el=id=>document.getElementById(id),sel=el('scene'),names=['Cultivo anual','Floresta','Vegetação herbácea','Rodovia','Área industrial','Pastagem','Cultivo permanente','Área residencial','Rio','Mar ou lago'];
+data.forEach((d,i)=>sel.add(new Option(names[Math.floor(i/4)]+' · '+(i%4+1),i)));sel.value=32;
+let side=16;
+for(const s of [32,16,8,4,1]){const b=document.createElement('button');b.innerText=s;b.onclick=()=>{side=s;draw()};el('buttons').appendChild(b)}
+function draw(){
+document.querySelectorAll('button').forEach(b=>b.className=+b.innerText===side?'on':'');
+const [name,id,src,perms]=data[+sel.value],raw=atob(src),[enc,dy,dx]=perms[side],p=atob(enc),n=64/side;
+el('sample').textContent=name+' · índice '+id;el('desc').textContent=side===1?'4.096 pixels em novas posições.':(n*n)+' blocos. Cada bloco preserva a textura interna.';
+document.querySelectorAll('canvas').forEach((can,mode)=>{
+const ctx=can.getContext('2d'),img=ctx.createImageData(64,64);
+for(let i=0;i<4096;i++){
+let y=i>>6,x=i%64,k=Math.floor(y/side)*n+Math.floor(x/side),j=i;
+if(mode===1){let q=p.charCodeAt(2*k)+256*p.charCodeAt(2*k+1);j=(Math.floor(q/n)*side+y%side)*64+(q%n)*side+x%side}
+if(mode===2)j=((y+64-dy*side)%64)*64+(x+64-dx*side)%64;
+for(let c=0;c<3;c++)img.data[4*i+c]=raw.charCodeAt(3*j+c);img.data[4*i+3]=255
+}ctx.putImageData(img,0,0)})}
+sel.onchange=draw;draw()
+</script></html>

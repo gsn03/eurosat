@@ -8,7 +8,7 @@ Projeto de classificação das dez classes do EuroSAT RGB. O pipeline compara ce
 $python = '.\.venv\Scripts\python.exe'
 $dataset = "$env:USERPROFILE\Downloads\archive.zip"
 & $python -m eurosat list-models
-& $python -m eurosat train --data $dataset --matrix runs/benchmark.csv --row 0 --device cuda
+& $python -m eurosat train --data $dataset --matrix cluster/benchmark.csv --row 0 --device cuda
 ```
 
 O ambiente `.venv` nesta máquina usa o PyTorch com CUDA disponível no projeto HRM. Para instalar em outra máquina, crie um ambiente virtual e instale as dependências de `requirements.txt`. Para GPU, use a distribuição de PyTorch e TorchVision compatível com o ambiente CUDA da máquina.
@@ -24,7 +24,7 @@ python -m eurosat benchmark-matrix --output runs/benchmark.csv
 
 `--data` também aceita a pasta extraída. A preparação confere classe, RGB de 64 × 64, legibilidade e duplicatas por pixels. `--previous-manifest` permite reaproveitar um CSV de `image_id` e `split` que cubra todos os IDs. Use o mesmo manifesto ao comparar modelos.
 
-O benchmark tem cinco linhas de índice `0` a `4`. A ordem é ResNet-18, ResNet-18 + HRM-64, ConvNeXt-Tiny, ViT-Tiny e MetaFormer + HRM-64. Cada execução usa três épocas, o conjunto inteiro de treino e a validação completa.
+A matriz [cluster/benchmark.csv](cluster/benchmark.csv) tem cinco linhas de índice `0` a `4`. A ordem é ResNet-18, ResNet-18 + HRM-64, ConvNeXt-Tiny, ViT-Tiny e MetaFormer + HRM-64. Cada execução usa três épocas, o conjunto inteiro de treino e a validação completa.
 
 ## Treino oficial
 
@@ -32,7 +32,7 @@ O modo `--stage official` exige até 50 épocas e paciência de 15. O treino sal
 
 As variantes usam AdamW e agendamento cosseno por padrão. A opção `--supervision hierarchical` acrescenta uma cabeça auxiliar de quatro superclasses, com `--auxiliary-weight 0.3` como valor configurável. `--regime G0`, `G1`, `G2` e `G3` seleciona as combinações de dropout e label smoothing do plano. `list-models` mostra as 33 variantes implementadas e suas resoluções de entrada. A ViT-Tiny usa patches de 8 × 8. A Híbrida usa três recortes de 24 × 24 e uma configuração de ablação para cada seletor ou misturador descrito no plano.
 
-`train --matrix ARQUIVO --row N` lê as configurações de uma linha do CSV. Use a matriz de benchmark como referência para as colunas. A composição das 96 execuções oficiais e a implementação original do controle de grade (`grid_drop_pp`) precisam da matriz e do código de referência da v1. A semente 42, duas repetições por escala e o peso auxiliar 0,3 são os padrões da implementação local.
+`train --matrix ARQUIVO --row N` lê as configurações de uma linha do CSV. Use a matriz de benchmark como referência para as colunas. A v1 documenta as [96 execuções planejadas](historico/v1/matrix.csv) e o [controle de grade original](historico/v1/spatial.py), usado no cálculo de `grid_drop_pp`. Consulte as [matrizes executadas no Apuana](cluster/matrizes-executadas/) para recuperar os parâmetros das rodadas submetidas. A semente 42, duas repetições por escala e o peso auxiliar 0,3 são os padrões da implementação local.
 
 ## Avaliar e gerar resultados
 
@@ -48,10 +48,16 @@ python -m eurosat report --runs runs --output results/benchmark
 ```bash
 export EUROSAT_DATA=/caminho/EuroSAT.zip
 export EUROSAT_MANIFEST="$PWD/data/manifest.csv"
-export EUROSAT_MATRIX="$PWD/runs/benchmark.csv"
+export EUROSAT_MATRIX="$PWD/cluster/benchmark.csv"
 export EUROSAT_PYTHON="$PWD/.venv/bin/python"
 mkdir -p logs
 sbatch --partition=short-simple --qos=simple --gres=gpu:1 --cpus-per-task=4 --mem=16G --time=04:00:00 --array=0-4%2 --output=logs/%x_%A_%a.out cluster/train-array.sh
 ```
 
 Cada tarefa do Slurm treina a linha atribuída e grava checkpoints e métricas no diretório do `run_id`. A verificação do protocolo pode ser executada com `python -m unittest discover -s tests`.
+
+## Piloto e demonstração espacial
+
+A pasta [historico/v1](historico/v1/) conserva o primeiro pipeline, a matriz de 96 configurações, o script Slurm e a [configuração usada no piloto](historico/v1/piloto/config.json). Os comandos de reprodução da v1 estão no [README daquela versão](historico/v1/README.md) e devem ser executados a partir de `historico/v1`.
+
+Abra [EuroSAT_Interativo.html](historico/v1/EuroSAT_Interativo.html) em um navegador para comparar cenas originais, embaralhamento de blocos e deslocamento cíclico. O código de geração está em [demo.py](historico/v1/demo.py).
