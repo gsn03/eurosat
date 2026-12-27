@@ -45,7 +45,7 @@ fi
 test -r "$EUROSAT_DATA"
 test -r "$EUROSAT_MANIFEST"
 test -r cluster/train-array.sh
-"$EUROSAT_PYTHON" -c 'import torch, torchvision, numpy, PIL; assert torch.version.cuda; print(torch.__version__, torchvision.__version__)'
+"$EUROSAT_PYTHON" -c 'import torch, numpy, PIL; assert torch.version.cuda; print(torch.__version__)'
 
 mkdir -p runs logs
 {

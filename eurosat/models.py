@@ -1,9 +1,10 @@
-"""Arquiteturas de 64 px e adaptações explícitas das redes do torchvision."""
+"""Arquiteturas e cabeças de classificação usadas no EuroSAT."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
+from .backbones import BACKBONES, build_backbone
 from .config import REGIMES
 from .data import CLASSES, SUPERCLASSES
 from .hrm import HRMv0
@@ -14,15 +15,11 @@ CONVNEXT = {"convnext-tiny", "convnext-hrm-replace", "convnext-hrm-complement", 
 METAFORMER = {f"metaformer-{mixer}" for mixer in
               ("identity", "pool", "conv", "attention", "hrm64", "hrm64-no-resistance")}
 HYBRID = {f"hybrid-h{i}" for i in (0, 1, 2, 3, 6, 7, 8)}
-TORCHVISION = {"alexnet": ("alexnet", 128), "vgg16": ("vgg16", 64), "resnet50": ("resnet50", 64),
-               "densenet121": ("densenet121", 64), "inception-v3": ("inception_v3", 299),
-               "efficientnet-b0": ("efficientnet_b0", 64), "efficientnetv2-s": ("efficientnet_v2_s", 64),
-               "swin-tiny": ("swin_t", 64), "maxvit-tiny": ("maxvit_t", 224)}
-MODEL_NAMES = tuple(sorted(RESNET | CONVNEXT | METAFORMER | HYBRID | TORCHVISION.keys() | {"vit-tiny"}))
+MODEL_NAMES = tuple(sorted(RESNET | CONVNEXT | METAFORMER | HYBRID | BACKBONES.keys() | {"vit-tiny"}))
 
 
 def input_size(name):
-    return TORCHVISION[name][1] if name in TORCHVISION else 64
+    return BACKBONES[name][1] if name in BACKBONES else 64
 
 
 def conv_bn(in_channels, out_channels, kernel=3, stride=1):
@@ -207,31 +204,6 @@ class MetaFormer(nn.Module):
         return self.norm(x.mean(dim=(-1, -2)))
 
 
-def torchvision_backbone(name):
-    try:
-        from torchvision import models
-    except ImportError as exc:
-        raise ValueError(f"Instale torchvision para usar {name}.") from exc
-    constructor = getattr(models, TORCHVISION[name][0])
-    config = {"aux_logits": False, "init_weights": False} if name == "inception-v3" else {}
-    net = constructor(weights=None, **config)
-    if hasattr(net, "fc"):
-        net.dim, net.fc = net.fc.in_features, nn.Identity()
-    elif hasattr(net, "head"):
-        net.dim, net.head = net.head.in_features, nn.Identity()
-    elif isinstance(net.classifier, nn.Linear):
-        net.dim, net.classifier = net.classifier.in_features, nn.Identity()
-    else:
-        for i in range(len(net.classifier) - 1, -1, -1):
-            if isinstance(net.classifier[i], nn.Linear):
-                net.dim, net.classifier[i] = net.classifier[i].in_features, nn.Identity()
-                break
-        # G0–G3 control dropout at the shared final head. Preserve internal VGG/AlexNet dropout.
-        if name.startswith("efficientnet"):
-            net.classifier[0] = nn.Identity()
-    return net
-
-
 class Classifier(nn.Module):
     def __init__(self, backbone, run):
         super().__init__()
@@ -269,8 +241,8 @@ def build(run):
     elif name in HYBRID:
         from .hybrid import Hybrid
         backbone = Hybrid(name)
-    elif name in TORCHVISION:
-        backbone = torchvision_backbone(name)
+    elif name in BACKBONES:
+        backbone = build_backbone(name)
     else:
         raise ValueError(f"Modelo desconhecido: {name}")
     return Classifier(backbone, run)

@@ -98,7 +98,6 @@ test -r cluster/train-array.sh
 import sys
 
 import torch
-import torchvision
 
 from eurosat.models import MODEL_NAMES
 

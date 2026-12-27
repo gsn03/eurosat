@@ -11,7 +11,7 @@ $dataset = "$env:USERPROFILE\Downloads\archive.zip"
 & $python -m eurosat train --data $dataset --matrix cluster/benchmark.csv --row 0 --device cuda
 ```
 
-O ambiente `.venv` nesta máquina usa o PyTorch com CUDA disponível no projeto HRM. Para instalar em outra máquina, crie um ambiente virtual e instale as dependências de `requirements.txt`. Para GPU, use a distribuição de PyTorch e TorchVision compatível com o ambiente CUDA da máquina.
+O ambiente `.venv` nesta máquina usa o PyTorch com CUDA disponível no projeto HRM. Para instalar em outra máquina, crie um ambiente virtual e instale as dependências de `requirements.txt`. Para GPU, use a distribuição de PyTorch compatível com o ambiente CUDA da máquina.
 
 O manifesto `data/manifest.csv` já foi gerado a partir do ZIP encontrado em Downloads. A auditoria em `data/manifest.audit.json` registrou 27.000 cenas RGB únicas, 27.597 arquivos na pasta multiespectral e zero duplicatas RGB. A divisão estratificada tem 18.900 cenas de treino, 4.050 de validação e 4.050 de teste.
 
@@ -27,6 +27,8 @@ python -m eurosat benchmark-matrix --output runs/benchmark.csv
 A matriz [cluster/benchmark.csv](cluster/benchmark.csv) tem cinco linhas de índice `0` a `4`. A ordem é ResNet-18, ResNet-18 + HRM-64, ConvNeXt-Tiny, ViT-Tiny e MetaFormer + HRM-64. Cada execução usa três épocas, o conjunto inteiro de treino e a validação completa.
 
 ## Treino oficial
+
+As arquiteturas entram pelo construtor `build` em [eurosat/models.py](eurosat/models.py). As camadas de [AlexNet](eurosat/backbones/alexnet.py), [VGG-16](eurosat/backbones/vgg.py), [ResNet-50](eurosat/backbones/resnet.py), [DenseNet-121](eurosat/backbones/densenet.py), [Inception-v3](eurosat/backbones/inception.py), [EfficientNet-B0 e EfficientNetV2-S](eurosat/backbones/efficientnet.py), [Swin-Tiny](eurosat/backbones/swin.py) e [MaxViT-Tiny](eurosat/backbones/maxvit.py) estão definidas localmente em PyTorch. O código foi adaptado do TorchVision 0.24.1 sob [licença BSD de três cláusulas](eurosat/backbones/LICENSE.torchvision).
 
 O modo `--stage official` exige até 50 épocas e paciência de 15. O treino salva `best.pt` na primeira época que atinge o maior F1 macro de validação e `last.pt` para retomada com `--resume`. O histórico registra entropia cruzada e F1 macro no treino limpo e na validação. A perda de otimização fica em um campo próprio.
 
