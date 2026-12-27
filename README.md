@@ -28,7 +28,7 @@ A matriz [cluster/benchmark.csv](cluster/benchmark.csv) tem cinco linhas de índ
 
 ## Treino oficial
 
-As arquiteturas entram pelo construtor `build` em [eurosat/models.py](eurosat/models.py). As camadas de [AlexNet](eurosat/backbones/alexnet.py), [VGG-16](eurosat/backbones/vgg.py), [ResNet-50](eurosat/backbones/resnet.py), [DenseNet-121](eurosat/backbones/densenet.py), [Inception-v3](eurosat/backbones/inception.py), [EfficientNet-B0 e EfficientNetV2-S](eurosat/backbones/efficientnet.py), [Swin-Tiny](eurosat/backbones/swin.py) e [MaxViT-Tiny](eurosat/backbones/maxvit.py) estão definidas localmente em PyTorch. O código foi adaptado do TorchVision 0.24.1 sob [licença BSD de três cláusulas](eurosat/backbones/LICENSE.torchvision).
+As definições das arquiteturas, os blocos e os métodos `forward` do pipeline atual estão em [eurosat/models.py](eurosat/models.py). O arquivo agrupa as redes por família, e a função `build` seleciona a variante pelo nome da matriz. AlexNet, VGG-16, ResNet-50, DenseNet-121, Inception-v3, EfficientNet, Swin e MaxViT usam código adaptado do TorchVision 0.24.1 sob [licença BSD de três cláusulas](eurosat/LICENSE.torchvision).
 
 O modo `--stage official` exige até 50 épocas e paciência de 15. O treino salva `best.pt` na primeira época que atinge o maior F1 macro de validação e `last.pt` para retomada com `--resume`. O histórico registra entropia cruzada e F1 macro no treino limpo e na validação. A perda de otimização fica em um campo próprio.
 
