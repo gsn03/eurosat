@@ -45,6 +45,21 @@ python -m eurosat report --runs runs --output results/benchmark
 
 `evaluate` salva métricas por condição e predições com probabilidades por imagem. A opção `--limit` serve para medir o custo da avaliação em uma amostra estratificada. Ao confirmar o protocolo, use `--split test` com o checkpoint selecionado e omita `--limit` para avaliar a partição inteira. As escalas são 32, 16, 8, 4 e 1 pixel. O relatório exporta tempo, VRAM, parâmetros, curvas por época, F1 e acurácia originais, queda de F1, queda de recall por classe e matrizes de confusão.
 
+## Resultados de validação
+
+Os CSVs consolidam 205 treinos. As métricas de avaliação são da partição de validação. O identificador `run_id` permite cruzar os resultados com as configurações das [matrizes executadas](cluster/matrizes-executadas/).
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [resumo.csv](resultados/validacao/resumo.csv) | Resumo e melhor época por treino |
+| [epocas.csv](resultados/validacao/epocas.csv) | Histórico por época |
+| [metricas-originais.csv](resultados/validacao/metricas-originais.csv) | Métricas nas imagens originais |
+| [sensibilidade-espacial.csv](resultados/validacao/sensibilidade-espacial.csv) | Métricas por operação e escala |
+
+### Avaliação no conjunto de teste
+
+A [matriz de teste](cluster/teste.csv) lista os checkpoints escolhidos na validação. No Windows, execute `rodar-teste.cmd` para enviar a avaliação ao Apuana. O script [submit-test.sh](cluster/submit-test.sh) usa os `best.pt` já treinados. Após o job terminar, `ver-teste.cmd` baixa as métricas e, quando há uma configuração completa, gera `results/teste-vs-validacao.csv`. O caminho do Python no cluster pode ser configurado por `EUROSAT_PYTHON`.
+
 ## Apuana
 
 ```bash

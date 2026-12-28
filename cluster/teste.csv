@@ -1,0 +1,64 @@
+run_id,receita,modelo,semente
+familias-20261222-resnet18-g3-s42,baseline,resnet18,42
+familias-20261222-resnet18-g3-s43,baseline,resnet18,43
+familias-20261222-resnet18-g3-s46,baseline,resnet18,46
+familias-20261225-resnet18-g3-shift8-s42,deslocar,resnet18,42
+familias-20261225-resnet18-g3-shift8-s43,deslocar,resnet18,43
+familias-20261225-resnet18-g3-shift8-s46,deslocar,resnet18,46
+familias-20261225-resnet18-hrm64-g3-shift8-s42,deslocar + HRM,resnet18-hrm64,42
+familias-20261225-resnet18-hrm64-g3-shift8-s43,deslocar + HRM,resnet18-hrm64,43
+familias-20261225-resnet18-hrm64-g3-shift8-s46,deslocar + HRM,resnet18-hrm64,46
+familias-20261225-resnet18-g3-shuffle8-s42,embaralhar 8,resnet18,42
+familias-20261225-resnet18-g3-shuffle8-s43,embaralhar 8,resnet18,43
+familias-20261225-resnet18-g3-shuffle8-s46,embaralhar 8,resnet18,46
+familias-20261226-resnet18-hrm64-g3-mix8-s42,mistura 8 + HRM,resnet18-hrm64,42
+familias-20261226-resnet18-hrm64-g3-mix8-s43,mistura 8 + HRM,resnet18-hrm64,43
+familias-20261226-resnet18-hrm64-g3-mix8-s46,mistura 8 + HRM,resnet18-hrm64,46
+familias-20261225-resnet18-hrm64-shuffle-multiscale-s42,embaralhar 4/8/16 + HRM,resnet18-hrm64,42
+familias-20261225-resnet18-hrm64-shuffle-multiscale-s43,embaralhar 4/8/16 + HRM,resnet18-hrm64,43
+familias-20261225-resnet18-hrm64-shuffle-multiscale-s46,embaralhar 4/8/16 + HRM,resnet18-hrm64,46
+familias-20261226-resnet18-g3-mix8-s42,mistura 8,resnet18,42
+familias-20261226-resnet18-g3-mix8-s43,mistura 8,resnet18,43
+familias-20261226-resnet18-g3-mix8-s46,mistura 8,resnet18,46
+familias-20261226-resnet18-g3-mix-multiscale-s42,mistura 4/8/16,resnet18,42
+familias-20261226-resnet18-g3-mix-multiscale-s43,mistura 4/8/16,resnet18,43
+familias-20261226-resnet18-g3-mix-multiscale-s46,mistura 4/8/16,resnet18,46
+familias-20261225-resnet18-hrm64-g3-shuffle8-s42,embaralhar 8 + HRM,resnet18-hrm64,42
+familias-20261225-resnet18-hrm64-g3-shuffle8-s43,embaralhar 8 + HRM,resnet18-hrm64,43
+familias-20261225-resnet18-hrm64-g3-shuffle8-s46,embaralhar 8 + HRM,resnet18-hrm64,46
+familias-20261225-resnet18-shuffle-multiscale-s42,embaralhar 4/8/16,resnet18,42
+familias-20261225-resnet18-shuffle-multiscale-s43,embaralhar 4/8/16,resnet18,43
+familias-20261225-resnet18-shuffle-multiscale-s46,embaralhar 4/8/16,resnet18,46
+overnight-20261218-resnet18-s42,baseline G0,resnet18,42
+familias-20261221-resnet18-s43,baseline G0,resnet18,43
+familias-20261221-resnet18-s46,baseline G0,resnet18,46
+overnight-20261218-resnet18-hrm64-s42,HRM G0,resnet18-hrm64,42
+familias-20261221-resnet18-hrm64-s43,HRM G0,resnet18-hrm64,43
+familias-20261221-resnet18-hrm64-s46,HRM G0,resnet18-hrm64,46
+familias-20261221-hybrid-h0-s42,vista geral G0,hybrid-h0,42
+familias-20261226-hybrid-h0-s43,vista geral G0,hybrid-h0,43
+familias-20261226-hybrid-h0-s46,vista geral G0,hybrid-h0,46
+overnight-20261218-hybrid-h1-s42,recortes escolhidos G0,hybrid-h1,42
+familias-20261226-hybrid-h1-s43,recortes escolhidos G0,hybrid-h1,43
+familias-20261226-hybrid-h1-s46,recortes escolhidos G0,hybrid-h1,46
+familias-20261221-hybrid-h2-s42,recortes sorteados G0,hybrid-h2,42
+familias-20261226-hybrid-h2-s43,recortes sorteados G0,hybrid-h2,43
+familias-20261226-hybrid-h2-s46,recortes sorteados G0,hybrid-h2,46
+overnight-20261218-resnet18-attention-s42,atencao G0,resnet18-attention,42
+familias-20261221-resnet18-attention-s43,atencao G0,resnet18-attention,43
+familias-20261221-resnet18-attention-s46,atencao G0,resnet18-attention,46
+familias-20261221-resnet18-hrm64-no-resistance-s42,HRM sem resistencia G0,resnet18-hrm64-no-resistance,42
+familias-20261221-resnet18-hrm64-no-resistance-s43,HRM sem resistencia G0,resnet18-hrm64-no-resistance,43
+familias-20261221-resnet18-hrm64-no-resistance-s46,HRM sem resistencia G0,resnet18-hrm64-no-resistance,46
+familias-20261222-resnet18-hrm64-g3-s42,HRM sem quebra,resnet18-hrm64,42
+familias-20261222-resnet18-hrm64-g3-s43,HRM sem quebra,resnet18-hrm64,43
+familias-20261222-resnet18-hrm64-g3-s46,HRM sem quebra,resnet18-hrm64,46
+familias-20261224-resnet18-hierarchical-g3-s42,baseline + grupo,resnet18,42
+familias-20261224-resnet18-hierarchical-g3-s43,baseline + grupo,resnet18,43
+familias-20261224-resnet18-hierarchical-g3-s46,baseline + grupo,resnet18,46
+familias-20261226-metaformer-hrm64-no-resistance-shuffle4-s42,"metaformer HRM sem resistencia, embaralhar 4",metaformer-hrm64-no-resistance,42
+familias-20261226-metaformer-hrm64-no-resistance-shuffle4-s43,"metaformer HRM sem resistencia, embaralhar 4",metaformer-hrm64-no-resistance,43
+familias-20261226-metaformer-hrm64-no-resistance-shuffle4-s46,"metaformer HRM sem resistencia, embaralhar 4",metaformer-hrm64-no-resistance,46
+familias-20261224-metaformer-identity-hierarchical-s42,metaformer identidade + grupo,metaformer-identity,42
+familias-20261224-metaformer-identity-hierarchical-s43,metaformer identidade + grupo,metaformer-identity,43
+familias-20261224-metaformer-identity-hierarchical-s46,metaformer identidade + grupo,metaformer-identity,46
